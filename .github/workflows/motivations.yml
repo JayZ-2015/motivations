@@ -1,0 +1,20 @@
+name: Post Motivational Quote to Slack
+
+on:
+  schedule:
+    # Every 30 minutes from 1 PM–9 PM UTC = 9 AM–5 PM Eastern Time
+    - cron: "0,30 13-21 * * *"
+  workflow_dispatch:
+
+jobs:
+  post-quote:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Post motivational quote
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: python motivations.py
