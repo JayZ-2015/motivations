@@ -4,6 +4,12 @@ import random
 import urllib.request
 from urllib.error import URLError
 
+try:
+    from config import SLACK_WEBHOOK_URL as _CONFIG_WEBHOOK
+    os.environ.setdefault("SLACK_WEBHOOK_URL", _CONFIG_WEBHOOK)
+except ImportError:
+    pass
+
 QUOTES = [
     # ⏰ Time management & saving time
     {"theme": "⏰ Time Management", "quote": "Time is the most valuable thing a man can spend. — Theophrastus"},
